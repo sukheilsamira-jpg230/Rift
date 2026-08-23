@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geography of the Rift Valley · Interactive Guide</title>
+    <!-- Font Awesome Icons (free version) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #f7f3e9 0%, #e8e0d5 100%);
+            color: #2c2b28;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(255, 250, 240, 0.75);
+            backdrop-filter: blur(3px);
+            border-radius: 3.5rem 3.5rem 2.5rem 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), 0 4px 18px 0 rgba(0, 0, 0, 0.08);
+            padding: 2.5rem 2.8rem;
+            border: 1px solid rgba(255, 245, 215, 0.5);
+            transition: all 0.2s ease;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: #3d3529;
+            border-bottom: 4px solid #b8a58b;
+            padding-bottom: 0.65rem;
+            margin-bottom: 2rem;
+        }
+
+        h1 i {
+            color: #9e7b5a;
+            font-size: 2.8rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .subhead {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #5a4f3e;
+            margin-top: -0.8rem;
+            margin-bottom: 2.5rem;
+            padding-left: 0.3rem;
+            border-left: 6px solid #b8a58b;
+            padding-left: 1.2rem;
+            background: linear-gradient(90deg, #f0e8da 0%, transparent 80%);
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* grid layout */
+        .geo-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2.2rem;
+            margin-bottom: 2.8rem;
+        }
+
+        @media (max-width: 850px) {
+            .geo-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 2.4rem;
+                flex-wrap: wrap;
+            }
+        }
+
+        /* left column – main features */
+        .feature-block {
+            background: rgba(245, 238, 225, 0.6);
+            backdrop-filter: blur(2px);
+            padding: 1.8rem 1.8rem 2rem;
+            border-radius: 2.5rem;
+            box-shadow: inset 0 1px 4px rgba(255,255,240,0.8), 0 12px 24px -12px rgba(0,0,0,0.2);
+            border: 1px solid #e6dccc;
+        }
+
+        .feature-block h2 {
+            font-size: 1.9rem;
+            font-weight: 500;
+            color: #3f372b;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            border-bottom: 2px dashed #bfae94;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-block h2 i {
+            color: #8b775a;
+            font-size: 1.8rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            background: rgba(250, 244, 232, 0.5);
+            padding: 1.2rem 1.2rem 1.2rem 1.5rem;
+            border-radius: 1.8rem;
+            margin-bottom: 1.2rem;
+            border-left: 5px solid #b7a186;
+            transition: 0.1s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .feature-item i {
+            font-size: 2.2rem;
+            color: #7f6a4e;
+            min-width: 2.8rem;
+            text-align: center;
+            margin-top: 0.1rem;
+        }
+
+        .feature-item .content {
+            flex: 1;
+        }
+
+        .feature-item .content h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #3d3425;
+            margin-bottom: 0.2rem;
+        }
+
+        .feature-item .content p {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #4c4335;
+            opacity: 0.9;
+        }
+
+        .feature-item .badge {
+            background: #cfbea5;
+            color: #2d281f;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            letter-spacing: 0.3px;
+            align-self: center;
+            background: #dac9b0;
+            box-shadow: inset 0 1px 3px rgba(255, 255, 240, 0.7);
+        }
+
+        /* right column – lakes & facts */
+        .lake-block {
+            background: rgba(235, 225, 210, 0.5);
+            backdrop-filter: blur(2px);
+            padding: 1.8rem 1.8rem 1.5rem;
+            border-radius: 2.5rem;
+            border: 1px solid #dfd2bd;
+            box-shadow: inset 0 1px 6px rgba(255, 245, 215, 0.6), 0 12px 24px -12px rgba(0,0,0,0.15);
+        }
+
+        .lake-block h2 {
+            font-size: 1.9rem;
+            font-weight: 500;
+            color: #3f372b;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            border-bottom: 2px dashed #bfae94;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .lake-block h2 i {
+            color: #3b6b7a;
+        }
+
+        .lake-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .lake-entry {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            background: rgba(250, 242, 228, 0.5);
+            padding: 0.9rem 1.2rem;
+            border-radius: 60px;
+            border: 1px solid #d8cbb6;
+            transition: 0.1s ease;
+        }
+
+        .lake-entry i {
+            font-size: 1.6rem;
+            color: #2e6b7a;
+            width: 2.2rem;
+            text-align: center;
+        }
+
+        .lake-info {
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .lake-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #2d2a1f;
+        }
+
+        .lake-detail {
+            font-size: 0.9rem;
+            color: #5d5340;
+            background: #e9ddcc;
+            padding: 0.2rem 1rem;
+            border-radius: 60px;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+        }
+
+        .fact-box {
+            margin-top: 2rem;
+            background: #d7cbaf;
+            background-image: linear-gradient(145deg, #e2d4bb, #cebfa3);
+            padding: 1.2rem 1.8rem;
+            border-radius: 2.5rem;
+            border-left: 8px solid #8d7b60;
+            box-shadow: inset 0 1px 6px #f1e6d0;
+        }
+
+        .fact-box p {
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #2b271e;
+            font-weight: 450;
+        }
+
+        .fact-box i {
+            font-size: 2rem;
+            color: #5b4e36;
+        }
+
+        /* lower section – formation & extra */
+        .formation-section {
+            margin-top: 2.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            justify-content: space-between;
+            background: rgba(235, 223, 206, 0.25);
+            padding: 1.8rem 2rem;
+            border-radius: 3rem;
+            backdrop-filter: blur(2px);
+            border: 1px solid #d9cbae;
+        }
+
+        .formation-item {
+            flex: 1 1 180px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(249, 241, 227, 0.5);
+            padding: 0.6rem 1.4rem 0.6rem 1.2rem;
+            border-radius: 60px;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.03);
+        }
+
+        .formation-item i {
+            font-size: 2rem;
+            color: #6f5d44;
+            width: 2.6rem;
+            text-align: center;
+        }
+
+        .formation-item span {
+            font-weight: 500;
+            color: #3f3527;
+            font-size: 1.05rem;
+        }
+
+        .formation-item small {
+            font-weight: 400;
+            color: #5f533d;
+            font-size: 0.9rem;
+            margin-left: 0.3rem;
+        }
+
+        .footnote {
+            margin-top: 2.5rem;
+            text-align: right;
+            font-size: 0.9rem;
+            color: #615744;
+            border-top: 1px solid #d4c4ab;
+            padding-top: 1rem;
+            opacity: 0.8;
+            letter-spacing: 0.3px;
+        }
+
+        .footnote i {
+            margin-right: 0.4rem;
+            color: #9e8463;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, #d4c2a6, #ece0cd, #d4c2a6);
+            margin: 1.2rem 0 0.6rem;
+            opacity: 0.3;
+        }
+
+        /* small adjustments */
+        @media (max-width: 550px) {
+            .lake-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.3rem;
+            }
+            .lake-entry {
+                border-radius: 1.5rem;
+                padding: 0.8rem 1rem;
+            }
+            .formation-item {
+                flex: 1 1 100%;
+            }
+            .feature-item {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>
+        <i class="fas fa-mountain"></i> 
+        Rift Valley · Geography
+    </h1>
+    <div class="subhead">
+        <i class="fas fa-globe-africa" style="margin-right: 0.6rem;"></i> 
+        East African Rift System · Tectonic depression · From Jordan to Mozambique
+    </div>
+
+    <!-- main grid -->
+    <div class="geo-grid">
+        <!-- left: key geographic features -->
+        <div class="feature-block">
+            <h2><i class="fas fa-map-signs"></i> Key features</h2>
+            <div class="feature-item">
+                <i class="fas fa-arrows-alt-v"></i>
+                <div class="content">
+                    <h3>Rift Valley <span style="font-weight:400; font-size:0.9rem; margin-left:6px; color:#6a5d48;">(graben)</span></h3>
+                    <p>A linear lowland between highlands, formed by divergent tectonic plates. Stretches ~6,000 km.</p>
+                </div>
+                <span class="badge">active</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-fire"></i>
+                <div class="content">
+                    <h3>Volcanic activity</h3>
+                    <p>Chain of volcanoes: Mount Kilimanjaro, Mount Kenya, Nyiragongo, and numerous crater lakes.</p>
+                </div>
+                <span class="badge">hot spots</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-water"></i>
+                <div class="content">
+                    <h3>Freshwater & soda lakes</h3>
+                    <p>Lakes Tanganyika, Malawi, Victoria (partly), Turkana, Nakuru, and many more with unique ecology.</p>
+                </div>
+                <span class="badge">biodiversity</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-arrow-up"></i>
+                <div class="content">
+                    <h3>Escarpments & plateaus</h3>
+                    <p>Steep walls (e.g., Mau Escarpment, Ethiopian highlands) frame the valley; up to 2,000 m relief.</p>
+                </div>
+                <span class="badge">tectonic</span>
+            </div>
+        </div>
+
+        <!-- right: lakes of the rift -->
+        <div class="lake-block">
+            <h2><i class="fas fa-ship"></i> Rift Lakes</h2>
+            <div class="lake-list">
+                <div class="lake-entry">
+                    <i class="fas fa-water"></i>
+                    <div class="lake-info">
+                        <span class="lake-name">Lake Tanganyika</span>
+                        <span class="lake-detail">2nd deepest · 673 km</span>
+                    </div>
+                </div>
+                <div class="lake-entry">
+                    <i class="fas fa-water"></i>
+                    <div class="lake-info">
+                        <span class="lake-name">Lake Malawi</span>
+                        <span class="lake-detail">~570 km · cichlids</span>
+                    </div>
+                </div>
+                <div class="lake-entry">
+                    <i class="fas fa-water"></i>
+                    <div class="lake-info">
+                        <span class="lake-name">Lake Turkana</span>
+                        <span class="lake-detail">"Jade Sea" · alkaline</span>
+                    </div>
+                </div>
+                <div class="lake-entry">
+                    <i class="fas fa-water"></i>
+                    <div class="lake-info">
+                        <span class="lake-name">Lake Nakuru</span>
+                        <span class="lake-detail">flamingos · soda lake</span>
+                    </div>
+                </div>
+                <div class="lake-entry">
+                    <i class="fas fa-water"></i>
+                    <div class="lake-info">
+                        <span class="lake-name">Lake Victoria</span>
+                        <span class="lake-detail">shared · largest in Africa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- fact box -->
+            <div class="fact-box">
+                <p>
+                    <i class="fas fa-lightbulb"></i> 
+                    <span><strong>Did you know?</strong> The Rift Valley is a classic example of a divergent plate boundary. It is splitting the African plate into two: the Nubian and Somali plates, at a rate of ~6–7 mm per year.</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- formation & extra info (lower bar) -->
+    <div class="formation-section">
+        <div class="formation-item">
+            <i class="fas fa-rotate"></i>
+            <span>Tectonic extension <small> · since Miocene</small></span>
+        </div>
+        <div class="formation-item">
+            <i class="fas fa-layer-group"></i>
+            <span>Sedimentary fill <small> · up to 4 km</small></span>
+        </div>
+        <div class="formation-item">
+            <i class="fas fa-earth-africa"></i>
+            <span>Afar triple junction <small> · Red Sea, Aden</small></span>
+        </div>
+        <div class="formation-item">
+            <i class="fas fa-tree"></i>
+            <span>Rift Valley lakes <small> · 7+ major</small></span>
+        </div>
+    </div>
+
+    <!-- additional note / reference -->
+    <div class="footnote">
+        <i class="fas fa-map-pin"></i>  Eastern branch: Kenya, Tanzania, Ethiopia · Western branch: Uganda, DRC, Zambia, Malawi
+        <span style="display:inline-block; margin-left:1rem;"><i class="fas fa-arrow-right"></i>  Great Rift Valley · geography overview</span>
+    </div>
+    <hr>
+    <div style="display: flex; justify-content: flex-end; font-size: 0.8rem; color: #6a5f4b; padding-right: 0.2rem; gap: 0.8rem;">
+        <span><i class="fas fa-mountain-sun"></i> elevation: -155 m (Dead Sea) to 5,895 m (Kili)</span>
+        <span><i class="fas fa-clock"></i> active rift system</span>
+    </div>
+</div>
+</body>
+</html>
